@@ -8,7 +8,6 @@ es_mdx: gridstream-doce-videos-a-la-vez-en-ipad.mdx
 pt_mdx: gridstream-doze-videos-ao-mesmo-tempo-no-ipad.mdx
 tags: [apps, source_code, swift, swiftui, ipad, apple-pencil, avfoundation, vapor, angular, streaming]
 image: /images/2026/gridstream/gridstream-cover.webp
-unlisted: true
 ---
 
 Um player de vídeo experimental e, acima de tudo, um campo de testes para interações com vídeo: grade, scrub quadro a quadro, Apple Pencil, janelas flutuantes. Um servidor Swift no Mac, um cliente SwiftUI no iPad e uma interface web Angular.
@@ -26,7 +25,7 @@ Um player de vídeo experimental e, acima de tudo, um campo de testes para inter
   <p className="text-base font-semibold text-foreground">Experimentar o GridStream</p>
   <p className="mt-2 text-sm leading-6 text-foreground/80">O app para iPad é gratuito na App Store. O servidor para Mac pode ser baixado logo abaixo: ele varre suas pastas de vídeo e as serve ao iPad pela rede local.</p>
   <div className="mt-5 flex flex-wrap items-center gap-4">
-    <AppStoreLink href="https://apps.apple.com/app/gridstream/id6833729503" className="mt-0!" ariaLabel="Baixar na App Store" badgeClassName="h-14 w-auto" />
+    <AppStoreLink href="https://apps.apple.com/app/gridstream-video-grid/id6833729503" className="mt-0!" ariaLabel="Baixar na App Store" badgeClassName="h-14 w-auto" />
     <a href="https://videos.andrefrelicot.dev/gridstream/GridStream-1.0.dmg" data-skip-arrow aria-label="Baixar o servidor para Mac" className="inline-flex h-14 items-center gap-2.5 rounded-lg border border-foreground/70 bg-background pl-2.5 pr-4 text-foreground transition hover:bg-foreground/5">
       <img src="/images/2026/gridstream/gridstream-mac-icon.webp" alt="" width={44} height={44} className="size-11" />
       <span className="flex flex-col leading-none">
@@ -34,7 +33,13 @@ Um player de vídeo experimental e, acima de tudo, um campo de testes para inter
         <span className="mt-1 text-[19px] font-semibold tracking-tight">servidor para Mac</span>
       </span>
     </a>
-    {/* Quando o repositório público existir: <GitHubLink href="URL do repositório público" label="Código-fonte" /> */}
+    <a href="https://github.com/AndreFrelicot/gridstream-swift" target="_blank" rel="noopener noreferrer" data-skip-arrow aria-label="Baixar o código-fonte no GitHub" className="inline-flex h-14 items-center gap-2.5 rounded-lg border border-foreground/70 bg-background pl-2.5 pr-4 text-foreground transition hover:bg-foreground/5">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="size-11 p-1"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg>
+      <span className="flex flex-col leading-none">
+        <span className="text-[11px] font-medium text-foreground/75">Baixar o</span>
+        <span className="mt-1 text-[19px] font-semibold tracking-tight">código-fonte</span>
+      </span>
+    </a>
   </div>
   <p className="mt-3 text-xs text-foreground/60">Servidor para Mac: GridStream 1.0, imagem de disco assinada e notarizada pela Apple (23,6 MB), macOS 15.6 ou posterior.</p>
 </div>
