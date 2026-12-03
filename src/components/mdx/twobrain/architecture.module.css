@@ -105,8 +105,10 @@
   list-style: none;
 }
 
-.items li {
+.arch .items li {
   display: flex;
+  margin: 0;
+  line-height: 1.35;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
@@ -124,6 +126,13 @@
 }
 
 /* --- clients ----------------------------------------------------------------- */
+
+/* Beats the article's `article.prose :where(li)` margin, line height and colour. */
+.clients > .client {
+  margin: 0;
+  line-height: 1.45;
+  color: var(--ink);
+}
 
 .clients {
   display: grid;
@@ -190,8 +199,10 @@
   list-style: none;
 }
 
-.cap {
+.caps > .cap {
   display: flex;
+  margin: 0;
+  color: var(--ink);
   align-items: center;
   gap: 0.6rem;
   padding: 0.45rem 0.6rem;
