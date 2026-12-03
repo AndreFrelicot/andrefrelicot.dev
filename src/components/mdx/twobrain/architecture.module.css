@@ -438,6 +438,7 @@
   }
 
   .clients {
+    position: relative;
     grid-area: clients;
     align-self: center;
     grid-template-columns: minmax(0, 1fr);
@@ -450,20 +451,25 @@
     position: absolute;
     top: 50%;
     left: 100%;
-    width: calc(var(--bus) / 2);
+    /* +2px: the card's border sits outside the 100%, and we overlap the bus. */
+    width: calc(var(--bus) / 2 + 2px);
     height: 1px;
     background: var(--wire);
   }
 
-  /* ...and the bus runs from the first client's centre to the last one's. */
-  .client:not(:last-child)::after {
+  /* ...and the bus is one line, from the first client's centre to the last
+     one's. The rows are equal (1fr), so a centre sits half a row in:
+     (height - 3 gaps) / 8. A stub is 1px tall below its centre, so the
+     line starts at the first centre and ends 1px past the last one. */
+  .clients::after {
     content: "";
     position: absolute;
-    top: 50%;
+    top: calc((100% - 3 * 0.75rem) / 8);
+    bottom: calc((100% - 3 * 0.75rem) / 8 - 1px);
     left: calc(100% + var(--bus) / 2);
     width: 1px;
-    height: calc(100% + 0.75rem);
     background: var(--wire);
+    pointer-events: none;
   }
 
   .stub .packet,
