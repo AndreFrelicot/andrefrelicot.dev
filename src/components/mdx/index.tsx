@@ -23,6 +23,7 @@ import { PubDevLink } from "./pub-dev-link";
 import { RetiredStoreBadges } from "./retired-store-badges";
 import { ScreenshotGallery } from "./screenshot-gallery";
 import { ThreeCube } from "./three-cube";
+import { twoBrainFigures } from "./twobrain";
 import { VideoEmbed } from "./video-embed";
 import { YouTubeEmbed } from "./youtube-embed";
 import { ZoomableThemeImage } from "./zoomable-theme-image";
@@ -60,6 +61,7 @@ export const mdxComponents = {
   RetiredStoreBadges,
   ScreenshotGallery,
   ThreeCube,
+  ...twoBrainFigures,
   VideoEmbed,
   // Article images are zoomable everywhere: ThemeImage routes to the
   // ZoomableThemeImage so the shared full-screen viewer applies to all posts.

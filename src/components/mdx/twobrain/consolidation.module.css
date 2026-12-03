@@ -1,0 +1,904 @@
+/* Consolidation: three columns from 780px, stacked below. One 12-second
+   timeline drives every element:
+
+     0–30%   compare   passages light up in the sources, a packet leaves
+     30–62%  verify    the diff strikes a line, adds two cited ones
+     62–76%  approve   the reviewer approves
+     76–96%  publish   the published version takes the change
+     96–100%           reset
+
+   The base styles are the final state, so without animation (reduced motion)
+   the figure shows the finished consolidation. */
+
+.flow {
+  --cycle: 12s;
+  --skel: #e7e0d5;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+:global(:root.dark) .flow {
+  --skel: #3a342c;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.colHead {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.colNo {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--gold-ink);
+}
+
+.stack {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* --- cards and skeleton text ------------------------------------------------ */
+
+.card {
+  position: relative;
+  padding: 0.8rem 0.9rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--card);
+  box-shadow: 0 1px 0 rgba(38, 33, 27, 0.04);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink-3);
+}
+
+.cardTitle {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.lines,
+.diff {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.bar {
+  display: block;
+  width: var(--w);
+  height: 0.38rem;
+  border-radius: 999px;
+  background: var(--skel);
+}
+
+.cite {
+  flex: none;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--source);
+}
+
+/* A highlighted passage in a source. */
+.passage {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: -0.2rem -0.35rem;
+  padding: 0.2rem 0.35rem;
+  border-radius: 0.3rem;
+  background: var(--source-soft);
+  animation: markA var(--cycle) var(--ease) infinite;
+}
+
+.passage .bar {
+  flex: 1;
+  max-width: var(--w);
+  background: var(--source);
+  animation: barA var(--cycle) var(--ease) infinite;
+}
+
+.passage[data-cite="2"] {
+  animation-name: markB;
+}
+
+.passage[data-cite="2"] .bar {
+  animation-name: barB;
+}
+
+/* --- the diff ------------------------------------------------------------------ */
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: -0.15rem -0.35rem;
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.3rem;
+}
+
+.row .bar {
+  flex: 1;
+  max-width: var(--w);
+}
+
+.gutter {
+  flex: none;
+  width: 0.7rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 0.75rem;
+  text-align: center;
+  color: var(--ink-3);
+}
+
+.row[data-op="del"] {
+  background: var(--task-soft);
+  opacity: 0.7;
+  animation: del var(--cycle) var(--ease) infinite;
+}
+
+.row[data-op="del"] .gutter {
+  color: var(--task);
+}
+
+.row[data-op="del"] .bar {
+  position: relative;
+  background: color-mix(in srgb, var(--task) 30%, var(--skel));
+}
+
+/* The strike-through draws itself. */
+.row[data-op="del"] .bar::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -2px;
+  right: -2px;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: var(--task);
+  transform-origin: left;
+  animation: strike var(--cycle) var(--ease) infinite;
+}
+
+.row[data-op="add"] {
+  background: var(--wiki-soft);
+  animation: add1 var(--cycle) var(--ease) infinite;
+}
+
+.row[data-op="add"][data-cite="2"] {
+  animation-name: add2;
+}
+
+.row[data-op="add"] .gutter {
+  color: var(--wiki);
+}
+
+.row[data-op="add"] .bar {
+  background: color-mix(in srgb, var(--wiki) 55%, var(--skel));
+}
+
+.protectedNote {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.85rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--line);
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  color: var(--ink-3);
+}
+
+/* --- supporting passages --------------------------------------------------------- */
+
+.refs {
+  margin-top: 0.85rem;
+}
+
+.refsHead {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--ink-3);
+}
+
+.refs ol {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.refs li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0 -0.45rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  animation: ref1 var(--cycle) var(--ease) infinite;
+}
+
+.refs li[data-cite="2"] {
+  animation-name: ref2;
+}
+
+.refNo {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--source);
+}
+
+/* --- review ---------------------------------------------------------------------- */
+
+.review {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 1rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--card);
+}
+
+.reviewer {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  border: 2px solid var(--wiki);
+  border-radius: 999px;
+  color: var(--ink-2);
+  animation: ring var(--cycle) var(--ease) infinite;
+}
+
+.check {
+  position: absolute;
+  right: -0.25rem;
+  bottom: -0.15rem;
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--card);
+  border-radius: 999px;
+  background: var(--wiki);
+  color: #fff;
+  animation: pop var(--cycle) var(--ease) infinite;
+}
+
+.reviewLabel {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.buttons {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.reject,
+.approve {
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.74rem;
+  line-height: 1.3;
+  color: var(--ink-3);
+}
+
+.approve {
+  border-color: var(--wiki);
+  background: var(--wiki);
+  color: #fff;
+  animation: approve var(--cycle) var(--ease) infinite;
+}
+
+.down {
+  position: relative;
+  height: 1.6rem;
+}
+
+.down::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 1px;
+  background: var(--edge);
+}
+
+.down::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  margin-left: -4px;
+  border: 4px solid transparent;
+  border-top: 5px solid var(--edge);
+  border-bottom: 0;
+}
+
+.published {
+  border-color: color-mix(in srgb, var(--wiki) 50%, var(--line));
+  animation: publish var(--cycle) var(--ease) infinite;
+}
+
+.version {
+  padding: 0 0.45rem;
+  border: 1px solid var(--wiki);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  line-height: 1.2rem;
+  color: var(--wiki);
+}
+
+.merged .bar {
+  background: color-mix(in srgb, var(--wiki) 45%, var(--skel));
+  animation: merge var(--cycle) var(--ease) infinite;
+}
+
+/* --- arrows between columns -------------------------------------------------------- */
+
+.arrow {
+  position: relative;
+  height: 2.6rem;
+  color: var(--edge);
+}
+
+.arrow::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0.3rem 50%;
+  width: 1px;
+  background: var(--edge);
+}
+
+.arrowHead {
+  position: absolute;
+  bottom: -0.2rem;
+  left: 50%;
+  margin-left: -8px;
+  transform: rotate(90deg);
+}
+
+.packet {
+  position: absolute;
+  left: 50%;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-left: -0.225rem;
+  border-radius: 999px;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold-soft);
+  opacity: 0;
+  animation: t1y var(--cycle) linear infinite;
+}
+
+.arrow[data-step="2"] .packet {
+  animation-name: t2y;
+}
+
+/* --- the steps ----------------------------------------------------------------------- */
+
+.steps {
+  /* A sibling of .flow, so it carries the same clock. */
+  --cycle: 12s;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink);
+  animation: s1Text var(--cycle) var(--ease) infinite;
+}
+
+.stepBar {
+  position: relative;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--hair);
+}
+
+.stepBar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--gold);
+  transform-origin: left;
+  animation: s1 var(--cycle) var(--ease) infinite;
+}
+
+.steps li[data-step="2"] {
+  animation-name: s2Text;
+}
+
+.steps li[data-step="2"] .stepBar::after {
+  animation-name: s2;
+}
+
+.steps li[data-step="3"] {
+  animation-name: s3Text;
+}
+
+.steps li[data-step="3"] .stepBar::after {
+  animation-name: s3;
+}
+
+/* --- wide: three columns ------------------------------------------------------------- */
+
+@container (min-width: 780px) {
+  .flow {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 1fr) 3.25rem minmax(0, 1.15fr) 3.25rem
+      minmax(0, 0.95fr);
+    align-items: start;
+  }
+
+  .arrow {
+    align-self: start;
+    height: 1rem;
+    margin-top: 6.5rem;
+  }
+
+  .arrow::before {
+    inset: 50% 0.4rem auto 0.2rem;
+    width: auto;
+    height: 1px;
+  }
+
+  .arrowHead {
+    top: 50%;
+    right: -0.1rem;
+    bottom: auto;
+    left: auto;
+    margin: -8px 0 0;
+    transform: none;
+  }
+
+  .packet {
+    top: 50%;
+    left: 0;
+    margin: -0.225rem 0 0 0;
+    animation-name: t1x;
+  }
+
+  .arrow[data-step="2"] .packet {
+    animation-name: t2x;
+  }
+}
+
+/* --- keyframes ----------------------------------------------------------------------- */
+
+@keyframes markA {
+  0%,
+  4% {
+    background: transparent;
+  }
+  8%,
+  94% {
+    background: var(--source-soft);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+@keyframes barA {
+  0%,
+  4% {
+    background: var(--skel);
+  }
+  8%,
+  94% {
+    background: var(--source);
+  }
+  100% {
+    background: var(--skel);
+  }
+}
+
+@keyframes markB {
+  0%,
+  12% {
+    background: transparent;
+  }
+  16%,
+  94% {
+    background: var(--source-soft);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+@keyframes barB {
+  0%,
+  12% {
+    background: var(--skel);
+  }
+  16%,
+  94% {
+    background: var(--source);
+  }
+  100% {
+    background: var(--skel);
+  }
+}
+
+@keyframes t1y {
+  0%,
+  19% {
+    top: 0;
+    opacity: 0;
+  }
+  21% {
+    opacity: 1;
+  }
+  28% {
+    top: 85%;
+    opacity: 1;
+  }
+  30%,
+  100% {
+    top: 85%;
+    opacity: 0;
+  }
+}
+
+@keyframes t2y {
+  0%,
+  55% {
+    top: 0;
+    opacity: 0;
+  }
+  57% {
+    opacity: 1;
+  }
+  63% {
+    top: 85%;
+    opacity: 1;
+  }
+  65%,
+  100% {
+    top: 85%;
+    opacity: 0;
+  }
+}
+
+@keyframes t1x {
+  0%,
+  19% {
+    left: 0;
+    opacity: 0;
+  }
+  21% {
+    opacity: 1;
+  }
+  28% {
+    left: 85%;
+    opacity: 1;
+  }
+  30%,
+  100% {
+    left: 85%;
+    opacity: 0;
+  }
+}
+
+@keyframes t2x {
+  0%,
+  55% {
+    left: 0;
+    opacity: 0;
+  }
+  57% {
+    opacity: 1;
+  }
+  63% {
+    left: 85%;
+    opacity: 1;
+  }
+  65%,
+  100% {
+    left: 85%;
+    opacity: 0;
+  }
+}
+
+@keyframes del {
+  0%,
+  31% {
+    opacity: 1;
+    background: transparent;
+  }
+  35%,
+  96% {
+    opacity: 0.7;
+    background: var(--task-soft);
+  }
+  100% {
+    opacity: 1;
+    background: transparent;
+  }
+}
+
+@keyframes strike {
+  0%,
+  31% {
+    transform: scaleX(0);
+  }
+  35%,
+  96% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes add1 {
+  0%,
+  36% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  40%,
+  96% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes add2 {
+  0%,
+  42% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  46%,
+  96% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes ref1 {
+  0%,
+  46%,
+  54%,
+  100% {
+    background: transparent;
+  }
+  49%,
+  51% {
+    background: var(--source-soft);
+  }
+}
+
+@keyframes ref2 {
+  0%,
+  52%,
+  60%,
+  100% {
+    background: transparent;
+  }
+  55%,
+  57% {
+    background: var(--source-soft);
+  }
+}
+
+@keyframes ring {
+  0%,
+  64% {
+    border-color: var(--line);
+  }
+  67%,
+  96% {
+    border-color: var(--wiki);
+  }
+  100% {
+    border-color: var(--line);
+  }
+}
+
+@keyframes approve {
+  0%,
+  63% {
+    background: transparent;
+    color: var(--wiki);
+    transform: none;
+  }
+  65% {
+    background: transparent;
+    color: var(--wiki);
+    transform: scale(0.92);
+  }
+  67%,
+  96% {
+    background: var(--wiki);
+    color: #fff;
+    transform: none;
+  }
+  100% {
+    background: transparent;
+    color: var(--wiki);
+  }
+}
+
+@keyframes pop {
+  0%,
+  66% {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.18);
+  }
+  73%,
+  96% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(0);
+  }
+}
+
+@keyframes publish {
+  0%,
+  74% {
+    opacity: 0.4;
+    border-color: var(--line);
+  }
+  80%,
+  96% {
+    opacity: 1;
+    border-color: color-mix(in srgb, var(--wiki) 50%, var(--line));
+  }
+  100% {
+    opacity: 0.4;
+    border-color: var(--line);
+  }
+}
+
+@keyframes merge {
+  0%,
+  78% {
+    background: var(--skel);
+  }
+  83%,
+  96% {
+    background: color-mix(in srgb, var(--wiki) 45%, var(--skel));
+  }
+  100% {
+    background: var(--skel);
+  }
+}
+
+/* Steps: each bar fills during its window and stays full until the reset. */
+@keyframes s1 {
+  0% {
+    transform: scaleX(0);
+  }
+  30%,
+  96% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes s2 {
+  0%,
+  30% {
+    transform: scaleX(0);
+  }
+  62%,
+  96% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes s3 {
+  0%,
+  62% {
+    transform: scaleX(0);
+  }
+  76%,
+  96% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes s1Text {
+  0%,
+  96% {
+    color: var(--ink);
+  }
+  100% {
+    color: var(--ink-3);
+  }
+}
+
+@keyframes s2Text {
+  0%,
+  29% {
+    color: var(--ink-3);
+  }
+  31%,
+  96% {
+    color: var(--ink);
+  }
+  100% {
+    color: var(--ink-3);
+  }
+}
+
+@keyframes s3Text {
+  0%,
+  61% {
+    color: var(--ink-3);
+  }
+  63%,
+  96% {
+    color: var(--ink);
+  }
+  100% {
+    color: var(--ink-3);
+  }
+}

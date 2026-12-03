@@ -1,0 +1,226 @@
+/* The 2brain plate: the warm paper and dot grid of the app's graph canvas, a
+   dark brain mark with the gold of the app icon, type chips in mono.
+
+   Colour has a fixed meaning, borrowed from the graph's node types:
+   source (blue), wiki (green), entity (violet), project (amber), task (red),
+   note (grey). Gold is reserved for what moves: packets, the active step.
+
+   Each figure has its own CSS module and inherits the variables set here.
+   @keyframes stay in each module (CSS modules make their names local). */
+
+.figure {
+  --paper: #fbf9f5;
+  --card: #ffffff;
+  --dots: #e4ddd1;
+  --ink: #26211b;
+  --ink-2: #625a50;
+  --ink-3: #9a9084;
+  --line: #d9d1c4;
+  --edge: #8c7b66;
+  --hair: #ece6dc;
+  --mark-bg: #1d1a16;
+
+  --gold: #e8a838;
+  --gold-ink: #a86f12;
+  --gold-soft: rgba(232, 168, 56, 0.16);
+
+  --source: #3c6fd9;
+  --wiki: #2f9a5e;
+  --entity: #8656e6;
+  --project: #d38b17;
+  --task: #d24f4a;
+  --note: #8b8378;
+  --source-soft: rgba(60, 111, 217, 0.13);
+  --wiki-soft: rgba(47, 154, 94, 0.15);
+  --task-soft: rgba(210, 79, 74, 0.12);
+
+  --sans: var(--font-twobrain-sans), ui-sans-serif, system-ui, sans-serif;
+  --mono: var(--font-twobrain-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+
+  container-type: inline-size;
+  position: relative;
+  color-scheme: light;
+  margin: 3rem 0;
+  padding: 1.5rem 1rem 1.25rem;
+  border: 1px solid var(--hair);
+  border-radius: 1.1rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+:global(:root.dark) .figure {
+  --paper: #1a1814;
+  --card: #23201b;
+  --dots: #2f2a23;
+  --ink: #f1ebe1;
+  --ink-2: #bfb5a7;
+  --ink-3: #8f8578;
+  --line: #463f35;
+  --edge: #8a7a65;
+  --hair: #2e2a24;
+  --mark-bg: #0f0d0b;
+
+  --gold: #f2b851;
+  --gold-ink: #f5c672;
+  --gold-soft: rgba(242, 184, 81, 0.15);
+
+  --source: #6f98f0;
+  --wiki: #55c487;
+  --entity: #a98bf5;
+  --project: #eaa63c;
+  --task: #f07873;
+  --note: #a39a8d;
+  --source-soft: rgba(111, 152, 240, 0.16);
+  --wiki-soft: rgba(85, 196, 135, 0.16);
+  --task-soft: rgba(240, 120, 115, 0.14);
+
+  color-scheme: dark;
+}
+
+@media (min-width: 640px) {
+  .figure {
+    padding: 2rem 2rem 1.6rem;
+  }
+}
+
+/* --- head ------------------------------------------------------------------ */
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.mark {
+  display: inline-grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 0.45rem;
+  background: var(--mark-bg);
+  color: var(--gold);
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--ink-3);
+}
+
+.title {
+  margin-top: 0.85rem;
+  font-size: clamp(1.3rem, 3.2vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+/* --- the canvas: a dot grid, like the graph view ----------------------------- */
+
+.canvas {
+  position: relative;
+  margin-top: 1.25rem;
+  padding: 1.25rem 0.75rem;
+  border: 1px solid var(--hair);
+  border-radius: 0.8rem;
+  background-color: var(--paper);
+  background-image: radial-gradient(circle, var(--dots) 1.1px, transparent 1.4px);
+  background-size: 18px 18px;
+  background-position: 9px 9px;
+}
+
+@media (min-width: 640px) {
+  .canvas {
+    padding: 1.75rem 1.5rem;
+  }
+}
+
+.caption {
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+/* --- type chips, like the graph filters -------------------------------------- */
+
+.chip {
+  --kind: var(--note);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.12rem 0.6rem 0.12rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  line-height: 1.35rem;
+  white-space: nowrap;
+}
+
+.chip::before {
+  content: "";
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 999px;
+  background: var(--kind);
+}
+
+.chip[data-kind="source"] {
+  --kind: var(--source);
+}
+
+.chip[data-kind="wiki"] {
+  --kind: var(--wiki);
+}
+
+.chip[data-kind="entity"] {
+  --kind: var(--entity);
+}
+
+.chip[data-kind="project"] {
+  --kind: var(--project);
+}
+
+.chip[data-kind="task"] {
+  --kind: var(--task);
+}
+
+/* --- motion ---------------------------------------------------------------- */
+
+.figure[data-inview="false"] *,
+.figure[data-inview="false"] *::before,
+.figure[data-inview="false"] *::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .figure *,
+  .figure *::before,
+  .figure *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.figure code {
+  padding: 0;
+  background: none;
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
